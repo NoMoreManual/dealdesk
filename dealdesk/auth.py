@@ -61,13 +61,13 @@ def logout() -> None:
 
 def login_screen(cfg: AuthSettings) -> None:
     """Render the login page and process the submitted credentials."""
-    # st.html(
-    #     '<div class="nmm-login-bg"><div class="g"></div><i class="o o1"></i><i class="o o2"></i><i class="o o3"></i>'
+    st.html(
+        '<div class="nmm-login-bg"><div class="g"></div><i class="o o1"></i><i class="o o2"></i><i class="o o3"></i>'
     #     '<span class="float" style="left:7%;top:62%;animation-delay:-1s">✓ Angebot angenommen</span>'
     #     '<span class="float" style="left:36%;top:14%;animation-delay:-3s">AN-2026-0042</span>'
     #     '<span class="float" style="left:44%;top:80%;animation-delay:-5s">€ 18.400,00 · Vertrag aktiv</span>'
     #     '<span class="float" style="left:20%;top:90%;animation-delay:-2s">Kündigungsfrist in 21 Tagen</span></div>'
-    # )
+    )
     left, right = st.columns([1.2, 1], gap="large")
     with left:
         st.html(
