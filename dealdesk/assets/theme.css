@@ -345,3 +345,24 @@ body:has(.nmm-login-bg) [data-testid="stMainBlockContainer"] { position: relativ
 .blk:hover { transform: translateX(4px); box-shadow: var(--shadow-hi); }
 .blk b { display: block; color: var(--ink); font-size: 13px; }
 .blk span { display: block; color: var(--muted); font-size: 12px; line-height: 1.45; margin-top: .15rem; }
+
+/* ---------- mobile fix: keep the sidebar button reachable ---------- */
+[data-testid="stExpandSidebarButton"] {
+  visibility: visible !important; pointer-events: auto;
+  position: fixed; top: 10px; left: 10px; z-index: 999991;
+  width: 44px; height: 44px; border-radius: 14px; border: 0; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  box-shadow: 0 10px 22px -8px rgba(79, 70, 229, .7);
+  transition: transform .25s var(--ease), box-shadow .25s;
+}
+[data-testid="stExpandSidebarButton"] *, [data-testid="stExpandSidebarButton"] span { color: #fff !important; visibility: visible !important; }
+[data-testid="stExpandSidebarButton"]:hover { transform: scale(1.07); box-shadow: 0 14px 26px -8px rgba(79, 70, 229, .85); }
+[data-testid="stExpandSidebarButton"]:active { transform: scale(.96); }
+@media (max-width: 900px) { [data-testid="stMainBlockContainer"] { padding-top: 4.4rem; } }
+
+/* touch screens (also "desktop site" mode): bigger tap area for toggles/checkboxes */
+@media (pointer: coarse) {
+  [data-testid="stCheckbox"] label { min-height: 52px; padding: 10px 6px; align-items: center; cursor: pointer; }
+  [data-testid="stCheckbox"] label p { font-size: 15px; }
+}
